@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Min_NetHrs_Cal</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container" id="mainContainer">
+
+        <!-- LIVE DATE AND TIME -->
+
+        <div class="datetime-container">
+
+            <p id="currentDate"></p>
+
+            <p id="currentTime"></p>
+
+            <p class="timezone">
+                Singapore Time (SGT)
+            </p>
+
+        </div>
+
+
+        <!-- WEBSITE HEADING -->
+
+        <h1>Net Hours Calculator</h1>
+
+        <p class="hotel-name">
+            HILTON SINGAPORE ORCHARD
+        </p>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <button class="tab active"
+                id="singleTab"
+                aria-pressed="true">
+
+                Single Shift
+
+            </button>
+
+            <button class="tab"
+                id="scanTab"
+                aria-pressed="false">
+
+                Scan Sign-In Sheet
+
+            </button>
+
+        </div>
+
+
+        <!-- ============================== -->
+        <!-- SINGLE SHIFT PAGE              -->
+        <!-- ============================== -->
+
+        <section id="singlePage">
+
+            <label for="Start">
+                Start Time:
+            </label>
+
+            <div class="time-field">
+
+                <input type="text"
+                    id="Start"
+                    placeholder=" "
+                    inputmode="numeric"
+                    autocomplete="off">
+
+                <span class="floating-placeholder"
+                    aria-hidden="true">----</span>
+
+            </div>
+
+
+            <label for="Ends">
+                Ends Time:
+            </label>
+
+            <div class="time-field">
+
+                <input type="text"
+                    id="Ends"
+                    placeholder=" "
+                    inputmode="numeric"
+                    autocomplete="off">
+
+                <span class="floating-placeholder"
+                    aria-hidden="true">----</span>
+
+            </div>
+
+
+            <button id="calculateBtn">
+                Calculate
+            </button>
+
+
+            <h2>Result</h2>
+
+            <div class="results" aria-live="polite">
+
+                <p id="grossHours">
+                    Total Hours: -
+                </p>
+
+                <p id="breakTime">
+                    Break Time: -
+                </p>
+
+                <p id="netHours">
+                    Net Hours: -
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================== -->
+        <!-- SCAN SIGN-IN SHEET PAGE        -->
+        <!-- ============================== -->
+
+        <section id="scanPage" hidden>
+
+            <div class="scan-area">
+
+                <svg class="scan-icon"
+                    width="48"
+                    height="48"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    aria-hidden="true">
+
+                    <path d="M4 7V4h3
+                             M17 4h3v3
+                             M20 17v3h-3
+                             M7 20H4v-3
+                             M4 12h16"/>
+
+                </svg>
+
+                <h3>Scan Sign-In Sheet</h3>
+
+                <p>
+                    Capture or upload a sign-in sheet.
+                </p>
+
+
+                <div class="scan-buttons">
+
+                    <button id="cameraBtn">
+                        Take Photo
+                    </button>
+
+                    <button id="uploadBtn"
+                        class="secondary-button">
+
+                        Upload Image
+
+                    </button>
+
+                </div>
+
+
+                <!-- CAMERA INPUT -->
+
+                <input type="file"
+                    id="cameraInput"
+                    accept="image/*"
+                    capture="environment"
+                    hidden>
+
+
+                <!-- IMAGE UPLOAD INPUT -->
+
+                <input type="file"
+                    id="uploadInput"
+                    accept="image/*"
+                    hidden>
+
+            </div>
+
+
+            <!-- IMAGE PREVIEW -->
+
+            <div id="previewArea" hidden>
+
+                <h3>Sign-In Sheet Preview</h3>
+
+                <img id="imagePreview"
+                    alt="Uploaded sign-in sheet">
+
+                <button id="removeImageBtn"
+                    class="secondary-button">
+
+                    Remove Image
+
+                </button>
+
+            </div>
+
+
+            <!-- SCAN STATUS -->
+
+            <p id="scanStatus" aria-live="polite">
+
+                Upload a sign-in sheet or add employees manually.
+
+            </p>
+
+
+            <!-- CALCULATION RESULTS -->
+
+            <div id="calculationArea" hidden>
+
+                <h2>Calculation Results</h2>
+
+                <p class="instruction">
+
+                    Check the employee names and working times
+                    before transferring the results onto
+                    your physical sign-in sheet.
+
+                </p>
+
+
+                <!-- EMPLOYEE TABLE -->
+
+                <div class="table-container">
+
+                    <table id="employeeTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>No.</th>
+
+                                <th>Name</th>
+
+                                <th>Start</th>
+
+                                <th>Ends</th>
+
+                                <th>Break</th>
+
+                                <th>Net Hrs</th>
+
+                                <th>Verify</th>
+
+                                <th>Delete</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="employeeBody">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <p id="reviewStatus"
+                    aria-live="polite">
+
+                    No employee records.
+
+                </p>
+
+            </div>
+
+
+            <!-- ADD EMPLOYEE -->
+
+            <button id="addEmployeeBtn"
+                class="add-button">
+
+                + Add Employee
+
+            </button>
+
+
+            <!-- FINISH CALCULATING -->
+
+            <div id="finishArea" hidden>
+
+                <p class="finish-instruction">
+
+                    Make sure you have transferred the results
+                    onto your physical sign-in sheet
+                    before finishing.
+
+                </p>
+
+                <button id="finishBtn"
+                    class="finish-button">
+
+                    &#10003; Finish Calculating
+
+                </button>
+
+            </div>
+
+
+            <!-- COMPLETION MESSAGE -->
+
+            <div id="completionMessage"
+                class="completion-message"
+                aria-live="polite"
+                hidden>
+
+                <h3>&#10003; Calculation Completed</h3>
+
+                <p>
+
+                    All temporary information has been cleared.
+
+                    You may upload another sign-in sheet
+                    or leave the website.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            Min_NetHrs_Cal &middot; V2.1
+
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
